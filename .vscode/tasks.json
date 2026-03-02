@@ -1,0 +1,82 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Set up venv and Run Tests",
+			"type": "shell",
+			"command": "python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && PYTHONPATH=. python -m unittest discover -s tests",
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "Run Edgar AAPL Example",
+			"type": "shell",
+			"command": "source .venv/bin/activate && PYTHONPATH=. python src/ingestion/edgar.py",
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "Install BS4",
+			"type": "shell",
+			"command": "source .venv/bin/activate && pip install bs4 lxml",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Run Full Pipeline",
+			"type": "shell",
+			"command": "source .venv/bin/activate && PYTHONPATH=. python run_pipeline.py AAPL",
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "Install Pydantic",
+			"type": "shell",
+			"command": "source .venv/bin/activate && pip install pydantic",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Install GenAI",
+			"type": "shell",
+			"command": "source .venv/bin/activate && pip install google-genai",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Install Python-Dotenv",
+			"type": "shell",
+			"command": "source .venv/bin/activate && pip install python-dotenv",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Run Pipeline (Gemini)",
+			"type": "shell",
+			"command": "source .venv/bin/activate && PYTHONPATH=. python run_pipeline.py AAPL",
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "Install yfinance",
+			"type": "shell",
+			"command": "source .venv/bin/activate && pip install yfinance",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Run Pipeline Orchestrator",
+			"type": "shell",
+			"command": "source .venv/bin/activate && PYTHONPATH=. python main.py",
+			"isBackground": false,
+			"group": "test"
+		},
+		{
+			"label": "Test Discover",
+			"type": "shell",
+			"command": "source .venv/bin/activate && PYTHONPATH=. python -m unittest discover -s tests",
+			"isBackground": false,
+			"group": "test"
+		}
+	]
+}
